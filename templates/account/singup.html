@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+
+<div class="max-w-md mx-auto bg-white shadow-md rounded-xl p-8 mt-10">
+
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">
+        Crear cuenta
+    </h2>
+
+    <form method="post" action="{% url 'account_signup' %}" class="space-y-5">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div>
+                <label class="block text-gray-700 font-medium mb-1" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field.as_widget|safe }}
+
+                <!-- Script para agregar clases Tailwind a los inputs sin usar widget_tweaks -->
+                <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const input = document.getElementById("{{ field.id_for_label }}");
+                        if (input) {
+                            input.className =
+                                "w-full border border-gray-300 rounded-lg p-2 " +
+                                "focus:ring-blue-500 focus:border-blue-500";
+                        }
+                    });
+                </script>
+
+                {% if field.help_text %}
+                    <p class="text-gray-500 text-sm mt-1">{{ field.help_text|safe }}</p>
+                {% endif %}
+
+                {% if field.errors %}
+                    <p class="text-red-600 text-sm mt-1">
+                        {{ field.errors|striptags }}
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button 
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition">
+            Registrarme
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

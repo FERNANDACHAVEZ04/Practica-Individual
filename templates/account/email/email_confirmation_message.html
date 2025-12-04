@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmación de correo</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f4f6; font-family:Arial, sans-serif;">
+
+  <table role="presentation" width="100%" style="padding:40px 0;">
+    <tr>
+      <td align="center">
+
+        <table role="presentation" width="100%" 
+               style="max-width:480px; background:white; border-radius:12px; 
+                      padding:32px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+
+          <!-- Título -->
+          <tr>
+            <td style="text-align:center; padding-bottom:20px;">
+              <h2 style="font-size:24px; font-weight:700; color:#111827; margin:0;">
+                Confirmar correo electrónico
+              </h2>
+            </td>
+          </tr>
+
+          <!-- Texto -->
+          <tr>
+            <td style="font-size:16px; color:#374151; line-height:1.6;">
+              <p style="margin:0 0 12px;">Hola,</p>
+              <p style="margin:0 0 12px;">Haz clic en el siguiente botón para confirmar tu correo electrónico:</p>
+            </td>
+          </tr>
+
+          <!-- Botón -->
+          <tr>
+            <td align="center" style="padding:24px 0;">
+              <a href="{{ activate_url }}"
+                 style="
+                    display:inline-block;
+                    background-color:#2563eb;
+                    color:white;
+                    padding:14px 28px;
+                    font-size:16px;
+                    font-weight:600;
+                    text-decoration:none;
+                    border-radius:8px;
+                 ">
+                Confirmar correo
+              </a>
+            </td>
+          </tr>
+
+          <!-- Enlace alternativo -->
+          <tr>
+            <td style="font-size:14px; color:#6b7280; padding-top:12px; line-height:1.6;">
+              <p style="margin:0 0 12px;">Si el botón no funciona, copia y pega este enlace en tu navegador:</p>
+              <p style="word-break:break-all; margin:0 0 12px; color:#2563eb;">
+                {{ activate_url }}
+              </p>
+              <p style="margin:0;">Gracias.</p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

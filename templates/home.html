@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white rounded-xl shadow-md p-10 text-center mt-10">
+
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">
+        ¡Bienvenido{{ user.first_name|default:"" }}!
+    </h1>
+
+    {% if user.is_authenticated %}
+        <p class="text-gray-600 text-lg">Has iniciado sesión correctamente.</p>
+    {% else %}
+        <p class="text-gray-600 text-lg">Por favor inicia sesión o regístrate.</p>
+    {% endif %}
+
+</div>
+{% endblock %}
